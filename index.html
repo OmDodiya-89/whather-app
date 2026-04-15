@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Weather Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="weather-card glassmorphism">
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <i class="fa-solid fa-location-dot location-icon"></i>
+                    <input type="text" id="city-input" placeholder="Enter city name..." autocomplete="off">
+                    <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <!-- Autocomplete suggestions -->
+                <ul id="suggestions" class="suggestions-list hidden"></ul>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-message" class="error hidden">
+                <p>City not found or Invalid API Key.</p>
+            </div>
+
+            <!-- Weather Details -->
+            <div id="weather-info" class="weather-info hidden">
+                <div class="main-weather">
+                    <img id="weather-icon" src="" alt="Weather Icon" class="weather-icon-pulse">
+                    <h1 id="temperature">--°C</h1>
+                    <h2 id="city-name">City Name</h2>
+                    <h3 id="weather-condition">Condition</h3>
+                </div>
+
+                <div class="weather-attributes">
+                    <div class="attribute-box">
+                        <i class="fa-solid fa-water"></i>
+                        <div>
+                            <span id="humidity" class="value">--%</span>
+                            <span class="label">Humidity</span>
+                        </div>
+                    </div>
+                    <div class="attribute-box">
+                        <i class="fa-solid fa-wind"></i>
+                        <div>
+                            <span id="wind-speed" class="value">-- km/h</span>
+                            <span class="label">Wind Speed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
